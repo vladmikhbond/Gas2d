@@ -155,7 +155,6 @@ export default class Controller
 
     addDataHandlers() 
     {
-        const KEY_PREFIX = "gas2d.";
         const sceneSelect = <HTMLSelectElement>document.getElementById("sceneSelect");
         const sceneName = <HTMLInputElement>document.getElementById("sceneName");
         const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");

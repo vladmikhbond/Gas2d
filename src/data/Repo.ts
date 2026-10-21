@@ -22,7 +22,7 @@ export default class Repo
      
     // Space & globals to json
     //
-    private serialize(): string 
+    serialize(): string 
     {    
         // bombs
         let bombs = this.space.bombs;
@@ -107,9 +107,9 @@ export default class Repo
         // page.optionsGloElement.value = Options.obj2str(obj);
     }
 
-    save(): string {
-        return this.serialize();
-    }
+    // save(): string {
+    //     return this.serialize();
+    // }
 
     
 }

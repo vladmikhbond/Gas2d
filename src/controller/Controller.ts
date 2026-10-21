@@ -138,20 +138,44 @@ export default class Controller
 
     } 
 
+    // повертає серіалізовану модель у вигляді рядку JSON
+    getCurrentModelAsJson(): string {
+        return new Repo(this.space).serialize();
+    }
+
+
+    // оновлює модель з рядку JSON
+    setCurrentModelWithJson(jsonStr: string ) {
+        new Repo(this.space).load(jsonStr);
+        this.stop();
+        this.time = 0;
+        this.view.draw();
+    }
+
+
     addDataHandlers() 
     {
+        const KEY_PREFIX = "gas2d.";
+        const sceneSelect = <HTMLSelectElement>document.getElementById("sceneSelect");
+        const sceneName = <HTMLInputElement>document.getElementById("sceneName");
+        const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
+        const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
+
         const areaEl = <HTMLTextAreaElement>document.getElementById("savedSceneText"); 
 
-        document.getElementById("saveSceneButton")!.addEventListener("click", () => {
-            areaEl.value = new Repo(this.space).save();
+        saveSceneButton.addEventListener("click", () => {
+            areaEl.value = new Repo(this.space).serialize();
         });
 
-        document.getElementById("loadSceneButton")!.addEventListener("click", () => {
-            new Repo(this.space).load(areaEl.value);
-            this.stop();
-            this.time = 0;
-            this.view.draw();
+        removeSceneButton.addEventListener("click", () => {
+            areaEl.value = "";
         });
+
+        sceneSelect.addEventListener("click", () => {
+            this.setCurrentModelWithJson(areaEl.value);
+
+        });
+
     }
  
 

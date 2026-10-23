@@ -34,7 +34,7 @@ export default class Space
     bombs: Bomb[] = [];
 
 
-    constructor(width: number, height: number) {
+    constructor(height: number, width: number) {
         this.width = width;
         this.height = height;
         this.resetContainers();

@@ -1,17 +1,12 @@
-import Controller from './Controller.js';
 import {Measurer} from '../model/Measurer.js'
 import {Heater} from '../model/Heaters.js';
 import {glo} from '../globals/globals.js';
 import Handler from './Handlers.js';
-import { getDevsParams } from './params.js';
+import { getParams } from './params.js';
 
 
 export default class DeviceHandler extends Handler 
 {
-    // constructor(controller: Controller) {
-    //     super(controller);
-    // }
-    
  
     mousedown(e: MouseEvent) {
         super.mousedown(e);
@@ -36,8 +31,7 @@ export default class DeviceHandler extends Handler
         }
         let x1 = this.currentX, y1 = this.currentY;
         let x2 = e.offsetX, y2 = e.offsetY;
-
-        
+ 
         if (x2 - x1 < glo.quant && y2 - y1 < glo.quant) 
         {
             // just mouse click
@@ -46,15 +40,14 @@ export default class DeviceHandler extends Handler
         else 
         {
             // create device
-            let [t, rate, color] = getDevsParams()!;
-            
-            
-            if (t == 'm') {
-                this.space.addDevice(new Measurer(x1, y1, x2, y2, color));
+            const ps = getParams("devsParams");  // "type: 'm', c: 'red', r: 1.001"
+                        
+            if (ps.type == 'm') {
+                this.space.addDevice(new Measurer(x1, y1, x2, y2, ps.c));
             } 
-            else if (t == 'h')
+            else if (ps.type == 'h')
             {
-                this.space.addDevice(new Heater(x1, y1, x2, y2, rate, color));                    
+                this.space.addDevice(new Heater(x1, y1, x2, y2, ps.r, ps.c));                    
             }
         }
         this.view.draw();    

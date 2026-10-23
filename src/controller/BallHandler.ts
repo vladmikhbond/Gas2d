@@ -2,7 +2,7 @@ import { dist, } from '../model/Geometry.js'
 import Bomb from '../model/Bomb.js'
 import Controller from './Controller.js';
 import Handler from './Handlers.js';
-import { getGasParams } from './params.js';
+import { getParams } from './params.js';
 
 const CLICK_DIST = 3;
 
@@ -49,10 +49,10 @@ export default class BallHandler extends Handler {
         if (drawDist <= CLICK_DIST) {
             this.selectObject(x1, y1);
         } else {
-            let ps = getGasParams();
+            
+            let ps = getParams("gasParams");  // "n: 1000, r: 1, t: 20, m: 1"
             if (ps) {
-                const [n, r, t, m, c] = ps;
-                this.space.addBomb(new Bomb(n, x1, y1, x2, y2, 0, 0, t, r, m, c));
+                this.space.addBomb(new Bomb(ps.n, x1, y1, x2, y2, 0, 0, ps.t, ps.r, ps.m, "red"));
             }
         }
         this.view.draw();  

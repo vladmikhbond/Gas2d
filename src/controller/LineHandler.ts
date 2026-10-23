@@ -1,18 +1,13 @@
 
 import { confirmAction} from '../globals/utils.js';
-import Controller from './Controller.js';
 import Line from '../model/Line.js';
 import {Plunger} from '../model/Plunger.js';
 import Handler from './Handlers.js';
 import {glo} from '../globals/globals.js';
-import { getWallParams } from './params.js';
+import { getParams } from './params.js';
 
 
 export default class LineHandler extends Handler {
-
-    // constructor(controller: Controller) {
-    //    super(controller);
-    // }
    
     mousedown(e: MouseEvent) {
         super.mousedown(e);
@@ -42,15 +37,16 @@ export default class LineHandler extends Handler {
         if (x2 - x1 < glo.quant && y2 - y1 < glo.quant) {
             this.selectObject(x1, y1);
         } else {
-            const t = getWallParams();
+            const ps = getParams("wallParams");   // "type: 'r'"
+
             // якщо прямокутник занадто плаский, додавати лінію
             if (Math.abs(y1 - y2) < glo.quant) {
                 this.space.addLine(new Line(x1, y1, x2, y1, "blue"));
             } else if (Math.abs(x1 - x2) < glo.quant) {
                 this.space.addLine(new Line(x1, y1, x1, y2, "blue"));
-            } else if (t == 'r') {
+            } else if (ps.type == 'r') {
                 this.space.addRect(x1, y1, x2, y2, "blue" );                
-            } else if (t == 'p') {
+            } else if (ps.type == 'p') {
                 this.space.addPlunger(x1, y1, x2, y2, "blue");
             }          
         }

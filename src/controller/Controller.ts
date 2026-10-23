@@ -5,7 +5,7 @@ import Handler from './Handlers.js';
 import BallHandler from './BallHandler.js';
 import LineHandler from './LineHandler.js';
 import DeviceHandler from './DeviceHandler.js';
-import { getSizeParams, getSpaceParams } from './params.js';
+import { getParams } from './params.js';
 import Repo from '../data/Repo.js';
 
 
@@ -36,19 +36,32 @@ export default class Controller
         this.addDataHandlers();
         this.setModelSize();
         this.createMode = CreateMode.Gas;
+
+        // імітація натискання клавіши Enter в полі infoParams
+        (document.getElementById("infoParams") as HTMLInputElement).dispatchEvent(new KeyboardEvent('keydown', {
+            key: 'Enter',
+            code: 'Enter',
+            bubbles: true,
+            cancelable: true
+        }));
+        // події для отримання первісних значень з елементів UI
+        // (document.getElementById("bRange") as HTMLInputElement).dispatchEvent(new Event('change'));
+
     }
 
     
     set createMode(mode: CreateMode) 
     {
+        let inf = document.getElementById("infoParams")!.style;
         let gas = document.getElementById("gasParams")!.style;
         let wal = document.getElementById("wallParams")!.style;
         let dev = document.getElementById("devsParams")!.style;
-        gas.display = wal.display = dev.display = "none";
+        inf.display = gas.display = wal.display = dev.display = "none";
 
         this._createMode = mode;
         switch(mode) {
             case CreateMode.Info:
+                inf.display = "inline";
                 break;
             case CreateMode.Gas:
                 this.switchHandlers(this.ballHandler);
@@ -71,7 +84,7 @@ export default class Controller
     }
 
 
-    setModelSize() {
+    setModelSize() {   // TODO: add params w, h
         let [w, h] = [this.space.width, this.space.height];
         document.documentElement.style.setProperty('--canvas-width', w+'px');
         document.documentElement.style.setProperty('--canvas-height', h+'px');            
@@ -84,27 +97,18 @@ export default class Controller
     private addHandlers() {
 
         // Size params changed 
-        document.getElementById("sizeParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
+        document.getElementById("infoParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
         {
             if (e.key == "Enter") {
-                const size = getSizeParams();
-                if (size) {
-                    [this.space.width, this.space.height] = size;
-                    this.setModelSize();
-                }
+                const ps = getParams("infoParams");
+                this.space.width = ps.w;
+                this.space.height = ps.h;
+                glo.g = ps.g;
+                glo.gBall = ps.gBall;
+                this.setModelSize();
             }                
         }); 
 
-        // Space params changed
-        document.getElementById("spaceParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
-        {
-            if (e.key == "Enter") {
-                const ps = getSpaceParams();
-                if (ps) {
-                    [glo.g, glo.gBall] = ps!;                
-                }
-            }      
-        });
 
         // Change Create Mode
         document.getElementById("createMode")!.addEventListener("change", (e: Event) =>

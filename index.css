@@ -118,9 +118,3 @@ p {
     background-color:aliceblue;
     margin: 1px;
 }
-
-
-/*=============================================================*/
-.scene-textarea {
-    width: calc(var(--canvas-width));
-}

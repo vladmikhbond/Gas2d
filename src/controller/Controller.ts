@@ -61,6 +61,7 @@ export default class Controller
         this._createMode = mode;
         switch(mode) {
             case CreateMode.Info:
+                this.switchHandlers(new Handler(this));
                 inf.display = "inline";
                 break;
             case CreateMode.Gas:

@@ -52,7 +52,10 @@ export default class Handler {
 
     }
 
-    mouseup(e: MouseEvent) { }
+    mouseup(e: MouseEvent) {
+        this.isDrawing = false;
+        this.view.draw();
+    }
 
     keydown(e: KeyboardEvent) { 
         switch (e.key) {

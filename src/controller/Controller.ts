@@ -97,7 +97,7 @@ export default class Controller
 
     private addHandlers() {
 
-        // Size params changed 
+        // Info params changed 
         document.getElementById("infoParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
         {
             if (e.key == "Enter") {
@@ -119,6 +119,7 @@ export default class Controller
             this.createMode = CreateMode[key];            
         }); 
 
+        // Start-stop model time
         document.getElementById('runButton')!.addEventListener('click', () => {
             if (this.timer == 0) 
                 this.run();
@@ -126,9 +127,17 @@ export default class Controller
                 this.stop();
         });
 
+        // Open help page
         document.getElementById("helpButton")!.addEventListener("click", () => {
             window.open("help.html", "_blank")?.focus();
         });
+
+        // Clear Space
+        document.getElementById("clearButton")!.addEventListener("click", () => 
+        {
+            this.space.clear();
+            this.view.draw();
+        });        
 
         // Change visibility of gas particles
         document.getElementById("visRange")!.addEventListener("change", (e: Event) =>
